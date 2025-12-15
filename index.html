@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador Fortune Dragon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ============================
+      ESTILO GLOBAL
+============================ */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+
+body{
+  background: radial-gradient(circle at top, #5a0097 0%, #120016 45%, #000 100%);
+  display:flex;justify-content:center;align-items:center;
+  padding:25px;min-height:100vh;color:white;
+}
+
+/* ============================
+      CAIXA PRINCIPAL
+============================ */
+.app{
+  width:100%;max-width:1100px;
+  background:linear-gradient(135deg,#0d0013,#1b0025,#000);
+  border-radius:22px;padding:24px;
+  box-shadow:0 0 60px rgba(255,0,255,0.35);
+  position:relative;overflow:hidden;
+}
+.app::before{
+  content:"";position:absolute;inset:-50px;
+  background:radial-gradient(circle,#ff00ff25 0%,transparent 60%);
+  animation:pulseBG 6s infinite alternate;
+}
+@keyframes pulseBG{
+  from{opacity:.25;} to{opacity:.55;}
+}
+
+.app-inner{position:relative;z-index:5;text-align:center;}
+
+/* ============================
+      TÍTULO 3D ROSA
+============================ */
+.title{
+  font-size:2.3rem;font-weight:900;margin-top:15px;text-transform:uppercase;
+  letter-spacing:4px;
+  background:linear-gradient(90deg,#ff8be9,#ff43c4,#ff00b3);
+  -webkit-background-clip:text;color:transparent;
+  text-shadow:
+      0px 1px 0 #ff0091,
+      0px 2px 0 #d1007f,
+      0px 3px 0 #a70065,
+      0px 4px 0 #7a004d,
+      0 0 18px #ff00ff,
+      0 0 45px #ff00ff;
+  animation:glowTitle 3s ease-in-out infinite;
+}
+@keyframes glowTitle{
+  0%,100%{text-shadow:0 0 25px #ff00ff;}
+  50%{text-shadow:0 0 45px #ff4df0;}
+}
+
+/* STATUS */
+.status-pill{
+  margin-top:8px;padding:6px 18px;border-radius:999px;
+  background:rgba(0,255,122,0.08);
+  border:1px solid #00ff95;color:#00ffb0;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 0 14px #00ff8c88;
+}
+.status-pill .dot{
+  width:10px;height:10px;background:#00ff9c;border-radius:50%;
+  box-shadow:0 0 10px #00ffb1;
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:1;}50%{opacity:.3;}
+}
+
+/* ============================
+      IMAGEM DO JOGO
+============================ */
+.game-wrapper{
+  border:3px solid #ff00ff;padding:6px;border-radius:20px;
+  box-shadow:0 0 25px #ff00ffbb;
+  width:210px;height:210px;margin:auto;margin-top:10px;
+}
+.game-image{width:100%;height:100%;object-fit:cover;border-radius:15px;}
+
+/* ============================
+      BLOCO DOS SINAIS
+============================ */
+.signal-box{
+  margin-top:20px;
+  background:linear-gradient(135deg,#140022,#250038,#000);
+  padding:22px;border-radius:22px;
+  box-shadow:0 0 35px #51008788;border:1px solid #7a00ff80;
+}
+.signal-label{
+  font-size:1rem;letter-spacing:3px;text-transform:uppercase;
+  color:#ff63ff;text-shadow:0 0 12px #ff00ff;
+}
+
+.signal-pill{
+  margin-top:16px;display:inline-flex;
+  background:linear-gradient(135deg,#00ffa2,#00ffdd,#6affff);
+  padding:10px 22px;border-radius:999px;
+  box-shadow:0 0 30px #00ffcc88;animation:floatCard 2s infinite;
+}
+@keyframes floatCard{
+  0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}
+}
+.signal-part{padding:0 16px;text-align:center;}
+.signal-part .label{font-size:.7rem;color:#00251f;}
+.signal-part .value{font-size:1.6rem;font-weight:900;color:#001e1a;}
+
+.signal-divider{width:1px;background:#0005;}
+
+.signal-extra{margin-top:8px;font-size:0.9rem;color:#d8ffd8;}
+
+.signal-icons{margin-top:12px;display:flex;gap:10px;justify-content:center;opacity:0;transform:scale(.8);transition:.4s;}
+.signal-icons.active{opacity:1;transform:scale(1);}
+.signal-icon{
+  background:#00000080;padding:6px 10px;border-radius:10px;font-size:1.4rem;
+  animation:floatIcons 2s infinite;
+}
+@keyframes floatIcons{
+  0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}
+}
+
+.btn-generate{
+  margin-top:16px;padding:14px 40px;border:none;border-radius:999px;
+  background:linear-gradient(135deg,#ff00ff,#ff4fec,#ff00b7);
+  color:white;font-weight:900;letter-spacing:3px;font-size:1rem;cursor:pointer;
+  box-shadow:0 0 28px #ff00ffbb;transition:.2s;
+}
+.btn-generate:hover{transform:scale(1.05);filter:brightness(1.1);}
+
+/* ============================
+      PLATAFORMA
+============================ */
+.iframe-wrapper{margin-top:20px;}
+iframe{
+  width:100%;height:650px;border:none;border-radius:20px;
+  box-shadow:0 0 25px #00ffcc55;
+}
+
+/* ============================
+      NOTIFICAÇÕES
+============================ */
+.win-feed{
+  position:fixed;bottom:20px;left:20px;z-index:9999;
+  display:flex;flex-direction:column;gap:10px;
+}
+
+.toast{
+  background:linear-gradient(135deg,#210026,#32003f,#000);
+  padding:14px;border-radius:14px;width:260px;border:1px solid #ff00ff88;
+  box-shadow:0 0 25px #ff00ff88;display:flex;gap:10px;align-items:center;
+  opacity:0;transform:translateX(-20px);
+  animation:showToast .4s forwards, hideToast .5s forwards 7s;
+}
+@keyframes showToast{to{opacity:1;transform:translateX(0);}}
+@keyframes hideToast{to{opacity:0;transform:translateY(20px);}}
+
+.toast-icon{
+  background:linear-gradient(135deg,#ff4ff1,#ff00b7,#a800ff);
+  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;box-shadow:0 0 14px #ff00ff;
+}
+
+.toast-name{font-weight:700;}
+.toast-amount{color:#00ffbd;font-weight:800;}
+.toast-app{font-size:.7rem;color:#bbb;margin-top:4px;}
+.toast-timer{font-size:.7rem;color:#ccc;}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<div class="app-inner">
+
+<!-- IMAGEM -->
+<div class="game-wrapper">
+<img src="https://i.postimg.cc/BQFyQqQy/IMG-7209.png" class="game-image">
+</div>
+
+<!-- TÍTULO -->
+<div class="title">FORTUNE DRAGON</div>
+<div class="status-pill"><span class="dot"></span> Conexão ativa</div>
+
+<!-- SINAIS -->
+<div class="signal-box">
+<div class="signal-label">Próximo sinal</div>
+
+<div id="signalResult">Clique em GERAR SINAL</div>
+<div id="signalExtra"></div>
+
+<div class="signal-icons" id="signalIcons">
+  <div class="signal-icon">🐉</div>
+  <div class="signal-icon">🔥</div>
+  <div class="signal-icon">💰</div>
+  <div class="signal-icon">⚡</div>
+</div>
+
+<button class="btn-generate" id="btnGenerate">GERAR SINAL</button>
+</div>
+
+<!-- PLATAFORMA -->
+<div class="iframe-wrapper">
+<iframe src="https://www.bbcwinmobile.com/#//?agentid=30774713"></iframe>
+</div>
+
+</div>
+</div>
+
+<!-- NOTIFICAÇÕES -->
+<div id="winFeed" class="win-feed"></div>
+
+<script>
+/* ====== SINAIS ====== */
+const btn = document.getElementById("btnGenerate");
+const result = document.getElementById("signalResult");
+const extra = document.getElementById("signalExtra");
+const icons = document.getElementById("signalIcons");
+
+btn.onclick = () => {
+  const turbo = Math.floor(Math.random()*20)+5;
+  const normal = Math.floor(Math.random()*20)+5;
+
+  result.innerHTML = `
+  <div class="signal-pill">
+     <div class="signal-part">
+        <div class="label">TURBO</div>
+        <div class="value">${turbo}</div>
+     </div>
+     <div class="signal-divider"></div>
+     <div class="signal-part">
+        <div class="label">NORMAL</div>
+        <div class="value">${normal}</div>
+     </div>
+  </div>`;
+
+  extra.textContent = "Valor recomendado: R$ 0,50. Sinal seguro ativo.";
+  icons.classList.add("active");
+};
+
+/* ====== NOTIFICAÇÕES AJUSTADAS ====== */
+const nomes = [
+"Larissa","Ana","Juliana","Patrícia","Marcos","Tiago",
+"Camila","Sofia","Rafaela","João","Bruno","Carlos",
+"Lucas","Felipe","Luiza","Isabela","Letícia","Guilherme"
+];
+
+let notificando = false;
+
+function notificacao(){
+  if (notificando) return;
+  notificando = true;
+
+  const nome = nomes[Math.floor(Math.random()*nomes.length)];
+  const valor = (Math.random()*400+50).toFixed(2);
+
+  const toast = document.createElement("div");
+  toast.className="toast";
+  toast.innerHTML=`
+    <div class="toast-icon">💸</div>
+    <div>
+      <div class="toast-name">${nome}</div>
+      <div>ganhou <span class="toast-amount">R$ ${valor}</span> no Fortune Dragon!</div>
+      <div class="toast-app">via plataforma conectada</div>
+      <div class="toast-timer">agora mesmo</div>
+    </div>
+  `;
+
+  document.getElementById("winFeed").appendChild(toast);
+
+  setTimeout(()=>{toast.remove();notificando=false;},7000);
+}
+
+setTimeout(()=>{
+  notificacao();
+
+  setInterval(()=>{
+    notificacao();
+  },17000);
+
+},5000);
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
